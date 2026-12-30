@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SurveyVault</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header><strong>SurveyVault</strong><button id="theme" type="button" class="link">Dark / light</button></header>
+<main>
+<p id="msg" role="status"></p>
+
+<section id="login" hidden>
+  <h1>Log in</h1>
+  <form id="loginForm">
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+    <button>Log in</button>
+  </form>
+  <button class="link" data-go="register">Create an account</button>
+  <button class="link" data-go="forgot">Forgot password?</button>
+</section>
+
+<section id="register" hidden>
+  <h1>Create account</h1>
+  <form id="registerForm">
+    <label>Full name<input name="full_name" required minlength="2" maxlength="80" autocomplete="name"></label>
+    <label>Username (a–z, 0–9, _)<input name="username" required pattern="[A-Za-z0-9_]{3,20}" autocapitalize="none"></label>
+    <label>Email<input name="email" type="email" required autocomplete="email"></label>
+    <label>Password (8 or more)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <label class="check"><input type="checkbox" required><span>I understand the administrator can see my registered identity and my survey answers.</span></label>
+    <button>Create account</button>
+  </form>
+  <button class="link" data-go="login">Back to log in</button>
+</section>
+
+<section id="forgot" hidden>
+  <h1>Reset password</h1>
+  <form id="forgotForm">
+    <label>Email<input name="email" type="email" required></label>
+    <button>Send reset link</button>
+  </form>
+  <button class="link" data-go="login">Back to log in</button>
+</section>
+
+<section id="newpass" hidden>
+  <h1>Choose a new password</h1>
+  <form id="newpassForm">
+    <label>New password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+    <button>Save password</button>
+  </form>
+</section>
+
+<section id="account" hidden>
+  <h1 id="hello"></h1>
+  <p id="details"></p>
+  <p>The administrator can see your registered identity and survey answers.</p>
+  <form id="profileForm">
+    <label>Full name<input name="full_name" required minlength="2" maxlength="80"></label>
+    <label>Username<input name="username" required pattern="[a-z0-9_]{3,20}" autocapitalize="none"></label>
+    <button>Save profile</button>
+  </form>
+  <button id="logout" class="link">Log out</button>
+</section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
